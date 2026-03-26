@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kid Survival Checklist — CZSGFA</title>
+<style>
+  :root {
+    --green: #3B6D11; --green-light: #EAF3DE; --green-mid: #639922;
+    --red: #A32D2D; --red-light: #FCEBEB; --red-mid: #E24B4A;
+    --amber: #BA7517; --amber-light: #FAEEDA;
+    --border: #e0ddd6; --bg: #fafaf8; --card: #ffffff;
+    --text: #1a1a18; --text2: #5F5E5A; --text3: #888780;
+    --gray-light: #F1EFE8;
+    --radius: 10px; --radius-sm: 6px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); padding: 16px; max-width: 600px; margin: 0 auto; font-size: 15px; }
+  .top-bar { background: var(--green); color: white; border-radius: var(--radius); padding: 16px 18px; margin-bottom: 16px; }
+  .top-bar h1 { font-size: 18px; font-weight: 600; line-height: 1.3; }
+  .top-bar p { font-size: 12px; opacity: 0.85; margin-top: 4px; }
+  .badge { display: inline-block; background: rgba(255,255,255,0.25); color: white; font-size: 11px; padding: 2px 8px; border-radius: 20px; margin-bottom: 8px; }
+  .progress-wrap { background: #d4e8c0; border-radius: 20px; height: 8px; margin-bottom: 5px; overflow: hidden; }
+  .progress-bar { height: 8px; background: var(--green); border-radius: 20px; transition: width 0.3s; }
+  .progress-label { font-size: 12px; color: var(--text3); margin-bottom: 14px; }
+  .section-label { font-size: 11px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: var(--text3); margin: 16px 0 7px; display: flex; align-items: center; gap: 7px; }
+  .phase-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green-mid); }
+  .task { display: flex; align-items: flex-start; gap: 10px; padding: 11px 13px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-sm); margin-bottom: 7px; cursor: pointer; transition: all 0.15s; -webkit-tap-highlight-color: transparent; }
+  .task:active { transform: scale(0.99); }
+  .task.done { background: var(--green-light); border-color: #b5d98a; }
+  .checkbox { width: 22px; height: 22px; border-radius: 5px; border: 1.5px solid var(--border); flex-shrink: 0; margin-top: 1px; display: flex; align-items: center; justify-content: center; font-size: 13px; color: var(--green); transition: all 0.15s; }
+  .task.done .checkbox { background: var(--green); border-color: var(--green); color: white; }
+  .task-body { flex: 1; }
+  .task-head { display: flex; align-items: flex-start; gap: 7px; flex-wrap: wrap; margin-bottom: 3px; }
+  .task-title { font-size: 13px; font-weight: 600; color: var(--text); line-height: 1.4; }
+  .task.done .task-title { text-decoration: line-through; color: var(--green); }
+  .timer { font-size: 10px; font-weight: 600; padding: 2px 7px; border-radius: 20px; background: var(--amber-light); color: var(--amber); white-space: nowrap; }
+  .task-sub { font-size: 12px; color: var(--text2); line-height: 1.5; }
+  .task.done .task-sub { color: var(--green-mid); }
+  .warnings { background: var(--red-light); border: 1px solid #f5c1c1; border-radius: var(--radius); padding: 14px 16px; margin-top: 18px; }
+  .warn-title { font-size: 13px; font-weight: 600; color: var(--red); margin-bottom: 9px; }
+  .warn-item { display: flex; gap: 8px; font-size: 12px; color: var(--red); padding: 3px 0; line-height: 1.4; }
+  .warn-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--red-mid); flex-shrink: 0; margin-top: 5px; }
+  .footer-note { text-align: center; font-size: 11px; color: var(--text3); margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--border); }
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <span class="badge">CZSGFA Goat Tool</span>
+  <h1>Kid Survival Checklist</h1>
+  <p>First 72 hours · Tap each task to mark it done</p>
+</div>
+
+<div class="progress-wrap"><div class="progress-bar" id="bar" style="width:0%"></div></div>
+<p class="progress-label" id="prog">0 of 13 tasks completed</p>
+
+<div class="section-label"><span class="phase-dot"></span>Immediately after birth (0–30 min)</div>
+
+<div class="task" onclick="toggle(this)">
+  <span class="checkbox">&#10003;</span>
+  <div class="task-body">
+    <div class="task-head"><span class="task-title">Clear airway & stimulate breathing</span><span class="timer">0–5 min</span></div>
+    <p class="task-sub">Wipe mucus from nose and mouth. Rub vigorously with clean cloth. Swing gently head-down if not breathing.</p>
+  </div>
+</div>
+
+<div class="task" onclick="toggle(this)">
+  <span class="checkbox">&#10003;</span>
+  <div class="task-body">
+    <div class="task-head"><span class="task-title">Dip navel in 7% iodine</span><span class="timer">Within 15 min</span></div>
+    <p class="task-sub">Isawsaw ang pusod sa iodine solution. Prevents navel ill / joint ill. Repeat at 12 hours.</p>
+  </div>
+</div>
+
+<div class="task" onclick="toggle(this)">
+  <span class="checkbox">&#10003;</span>
+  <div class="task-body">
+    <div class="task-head"><span class="task-title">Weigh the kid</span><span class="timer">Within 30 min</span></div>
+    <p class="task-sub">Record birth weight. Under 1.5 kg = high risk. Twins and triplets often need supplemental feeding.</p>
+  </div>
+</div>
+
+<div class="task" onclick="toggle(this)">
+  <span class="checkbox">&#10003;</span>
+  <div class="task-body">
+    <div class="task-head"><span class="task-title">Ensure colostrum intake</span><span class="timer">Within 1 hour</span></div>
+    <p class="task-sub">Pinakamahalagang hakbang. Must nurse or be given colostrum within 1 hour — immune window closes fast. Minimum 10% of body weight in first 24 hrs (e.g. 200ml for a 2kg kid).</p>
+  </div>
+</div>
+
+<div class="section-label"><span class="phase-dot"></span>First 12 hours</div>
+
+<div class="task" onclick="toggle(this)">
+  <span class="checkbox">&#10003;</span>
+  <div class="task-body">
+    <span class="task-title">Confirm kid is nursing successfully</span>
+    <p class="task-sub">Watch for strong suckling, wagging tail, rounded belly. Hollow flank = not feeding. Assist or bottle-feed if rejected.</p>
+  </div>
+</div>
+
+<div class="task" onclick="toggle(this)">
+  <span class="checkbox">&#10003;</span>
+  <div class="task-body">
+    <span class="task-title">Check doe's milk supply & teat condition</span>
+    <p class="task-sub">Strip each teat. Ensure both halves are functional. Hard or hot udder = mastitis risk. Check for plugged teats in first-fresheners.</p>
+  </div>
+</div>
+
+<div class="task" onclick="toggle(this)">
+  <span class="checkbox">&#10003;</span>
+  <div class="task-body">
+    <span class="task-title">Keep kid warm & dry</span>
+    <p class="task-sub">Hypothermia kills fast, especially at night or rainy season. Kid should be dry within 30 min. Clean bedding, out of drafts.</p>
+  </div>
+</div>
+
+<div class="task" onclick="toggle(this)">
+  <span class="checkbox">&#10003;</span>
+  <div class="task-body">
+    <span class="task-title">Second navel iodine dip</span>
+    <p class="task-sub">Ulitin ang navel dip pagkatapos ng 12 oras. Navel should be drying and shrinking — not soft, wet, or swollen.</p>
+  </div>
+</div>
+
+<div class="section-label"><span class="phase-dot"></span>24–72 hours</div>
+
+<div class="task" onclick="toggle(this)">
+  <span class="checkbox">&#10003;</span>
+  <div class="task-body">
+    <span class="task-title">Confirm first meconium (dark stool)</span>
+    <p class="task-sub">Should pass within 12–24 hrs. No stool by 24 hrs = possible blockage. Enema with warm soapy water may be needed.</p>
+  </div>
+</div>
+
+<div class="task" onclick="toggle(this)">
+  <span class="checkbox">&#10003;</span>
+  <div class="task-body">
+    <span class="task-title">Selenium / Vitamin E if deficient area</span>
+    <p class="task-sub">White muscle disease is common in mineral-poor soils. Ask your vet about Bo-Se or Vitamin E/Se injection at 24–48 hrs.</p>
+  </div>
+</div>
+
+<div class="task" onclick="toggle(this)">
+  <span class="checkbox">&#10003;</span>
+  <div class="task-body">
+    <span class="task-title">Record birth details</span>
+    <p class="task-sub">Date, dam, sire, sex, birth weight, litter size, complications. Isulat na agad — mahirap alalahanin mamaya.</p>
+  </div>
+</div>
+
+<div class="task" onclick="toggle(this)">
+  <span class="checkbox">&#10003;</span>
+  <div class="task-body">
+    <span class="task-title">Tag or mark the kid</span>
+    <p class="task-sub">Ear tag, paint brand, or leg band. Essential for tracking in multi-doe herds. Do before 72 hrs while handling is easiest.</p>
+  </div>
+</div>
+
+<div class="task" onclick="toggle(this)">
+  <span class="checkbox">&#10003;</span>
+  <div class="task-body">
+    <span class="task-title">72-hour wellness check</span>
+    <p class="task-sub">Kid should be alert, nursing 4–6x per day, passing normal yellow-brown stool, and gaining weight. Hunched, cold, or silent = immediate attention needed.</p>
+  </div>
+</div>
+
+<div class="warnings">
+  <p class="warn-title">Emergency signs — Tumawag sa vet agad</p>
+  <div class="warn-item"><span class="warn-dot"></span><span>Kid cannot stand or too weak to nurse after 2 hours</span></div>
+  <div class="warn-item"><span class="warn-dot"></span><span>Navel is swollen, soft, or has discharge (navel ill)</span></div>
+  <div class="warn-item"><span class="warn-dot"></span><span>No meconium passed by 24 hours</span></div>
+  <div class="warn-item"><span class="warn-dot"></span><span>Labored or open-mouth breathing</span></div>
+  <div class="warn-item"><span class="warn-dot"></span><span>Body temperature below 38°C or above 40.5°C</span></div>
+  <div class="warn-item"><span class="warn-dot"></span><span>Kid bloated, grinding teeth, or crying constantly</span></div>
+  <div class="warn-item"><span class="warn-dot"></span><span>Doe rejects the kid aggressively</span></div>
+</div>
+
+<div class="footer-note">
+  Central Zambales Smallholder Goat Farmers Association (CZSGFA)<br>
+  San Antonio, Zambales · 2025
+</div>
+
+<script>
+const total = 13;
+let done = 0;
+function toggle(el) {
+  const wasDone = el.classList.contains('done');
+  el.classList.toggle('done');
+  done += wasDone ? -1 : 1;
+  document.getElementById('bar').style.width = Math.round((done/total)*100) + '%';
+  document.getElementById('prog').textContent = done + ' of ' + total + ' tasks completed';
+}
+</script>
+</body>
+</html>
